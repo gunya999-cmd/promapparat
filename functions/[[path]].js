@@ -71,6 +71,13 @@ export async function onRequest(context) {
   const headers = new Headers(response.headers);
   headers.set('content-type', 'text/html; charset=utf-8');
   headers.set('cache-control', 'no-cache');
+  headers.set('x-content-type-options', 'nosniff');
+  headers.set('referrer-policy', 'strict-origin-when-cross-origin');
+  headers.set('x-frame-options', 'SAMEORIGIN');
+  const url = new URL(context.request.url);
+  if (url.hostname.endsWith('.pages.dev') || url.hostname === 'presentation.promapparat.ru' || /(?:sandbox|hero-wow-lab)/i.test(url.pathname)) {
+    headers.set('x-robots-tag', 'noindex, nofollow');
+  }
 
   return new Response(transformed, {
     status: response.status,

@@ -1,0 +1,16 @@
+name: Site audit
+on:
+  push:
+    branches: [main, modernization-v3-stabilization]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check sitemap, redirects, HTML and internal resources
+        run: python3 scripts/audit_site.py
